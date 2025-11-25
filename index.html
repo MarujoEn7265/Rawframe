@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rawframe - Arte Crua, Vida Urbana</title>
+  <style>
+    /* -------------------------------------- */
+    /* ESTILOS GERAIS & VARIÁVEIS CSS */
+    /* -------------------------------------- */
+    :root {
+      --cor-primaria: #a8ff04;
+      --cor-fundo: #000;
+      --cor-secundaria: #111;
+      --cor-texto: #fff;
+      --nav-height: 50px; /* Altura da barra de navegação visível em mobile */
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; } /* Rolagem suave para os links internos */
+    body { 
+      font-family: 'Arial', sans-serif; 
+      background-color: var(--cor-fundo); 
+      color: var(--cor-texto); 
+      line-height: 1.6; 
+      transition: background-color 0.3s; /* Para suavizar a transição do body quando o menu abre */
+    }
+    header { 
+      background-color: var(--cor-secundaria); 
+      text-align: center; 
+      padding: 40px 20px 20px; 
+      position: relative; /* Para posicionar botões e menu */
+    }
+    header img { 
+      width: 250px; 
+      max-width: 90%; 
+      margin-bottom: 10px; 
+    }
+    h1 { font-size: 28px; color: var(--cor-primaria); margin-bottom: 5px; }
+    h2 { color: var(--cor-primaria); font-size: 24px; margin-bottom: 20px; }
+    
+    /* SEÇÕES E CTA */
+    section { padding: 40px 20px; max-width: 1200px; margin: auto; }
+    .cta a { 
+      display: inline-block; 
+      background-color: var(--cor-primaria); 
+      color: var(--cor-fundo); 
+      padding: 10px 20px; 
+      margin: 10px 10px 0 0; 
+      text-decoration: none; 
+      font-weight: bold; 
+      border-radius: 5px; 
+      font-size: 14px; 
+      transition: background-color 0.3s;
+    }
+    .cta a:hover {
+        background-color: #d1ff5b;
+    }
+    ul { margin-top: 15px; margin-left: 20px; list-style-type: '⚡ '; }
+    ul li { margin-bottom: 10px; padding-left: 10px; }
+
+    /* FORMULÁRIO */
+    form input, form textarea { 
+      width: 100%; 
+      padding: 12px; 
+      margin-bottom: 15px; 
+      border: 1px solid #333;
+      background-color: #222;
+      color: var(--cor-texto);
+      border-radius: 4px; 
+    }
+    form button { 
+      background-color: var(--cor-primaria); 
+      color: var(--cor-fundo); 
+      padding: 12px 25px; 
+      border: none; 
+      font-weight: bold; 
+      cursor: pointer; 
+      border-radius: 4px; 
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    form button:hover {
+        background-color: #d1ff5b;
+    }
+
+    /* FOOTER */
+    footer { 
+      background-color: var(--cor-secundaria); 
+      color: #888; 
+      text-align: center; 
+      padding: 20px 20px; 
+      font-size: 12px; 
+    }
+    footer a { 
+      color: var(--cor-primaria); 
+      text-decoration: none; 
+      margin: 0 5px; 
+    }
+    footer a:hover {
+        text-decoration: underline;
+    }
+
+    /* -------------------------------------- */
+    /* NAV & MENU HAMBÚRGUER (MOBILE) */
+    /* -------------------------------------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #222; /* Cor da barra de navegação */
+      height: var(--nav-height); 
+      padding: 0 20px;
+      display: flex;
+      justify-content: flex-end; 
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5); /* Sombra para destacar a sticky nav */
+    }
+
+    .hamburger {
+        display: block; 
+        cursor: pointer;
+        padding: 5px;
+        z-index: 101; 
+    }
+    .hamburger-icon {
+        width: 25px;
+        height: 3px;
+        background-color: var(--cor-primaria);
+        margin: 5px 0;
+        transition: 0.4s;
+        display: block;
+    }
+    /* Animação do X */
+    .hamburger.active .bar1 { transform: translate(0, 8px) rotate(-45deg); }
+    .hamburger.active .bar2 { opacity: 0; }
+    .hamburger.active .bar3 { transform: translate(0, -8px) rotate(45deg); }
+    
+    /* CONTAINER DOS LINKS DE NAVEGAÇÃO (Mobile) */
+    .nav-links {
+        position: fixed; 
+        top: var(--nav-height); /* Começa logo abaixo da barra */
+        left: 0;
+        width: 100%;
+        height: 100vh; /* Ocupa a altura restante da tela */
+        background-color: rgba(34, 34, 34, 0.98); 
+        display: flex;
+        flex-direction: column;
+        padding-top: 20px;
+        
+        /* Oculto: move o menu para cima, 50px a mais para cobrir o top: var(--nav-height) */
+        transform: translateY(-100%);
+        transition: transform 0.4s ease-out;
+        z-index: 98; 
+        overflow-y: auto; /* Permite rolar se houver muitos links */
+    }
+    .nav-links.active {
+        /* Visível: traz para baixo, alinhando com o topo da tela (y=0) */
+        transform: translateY(calc(-1 * var(--nav-height))); 
+    }
+
+    .nav-links a { 
+      color: var(--cor-primaria); 
+      text-decoration: none; 
+      font-weight: bold; 
+      font-size: 18px; 
+      padding: 15px 20px; 
+      text-align: center;
+      border-bottom: 1px solid #333; 
+      display: block; 
+    }
+    .nav-links a:hover {
+        background-color: #333;
+        color: var(--cor-texto);
+    }
+
+    /* -------------------------------------- */
+    /* CARROSSEL DE IMAGENS */
+    /* -------------------------------------- */
+    #portfolio .galeria {
+      position: relative;
+      max-width: 800px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(168, 255, 4, 0.3);
+    }
+    .carousel-container {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 100%; 
+    }
+    .carousel-slide {
+      min-width: 100%; 
+      box-sizing: border-box;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover; 
+      border: none;
+      margin: 0;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--cor-primaria);
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      z-index: 50;
+      font-size: 20px;
+      line-height: 1;
+      transition: background-color 0.3s;
+    }
+    .carousel-btn:hover { background: rgba(0, 0, 0, 0.8); }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* -------------------------------------- */
+    /* BOTÃO VOLTAR AO TOPO */
+    /* -------------------------------------- */
+    #back-to-top {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: var(--cor-primaria);
+        color: var(--cor-fundo);
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+        cursor: pointer;
+        display: none; 
+        box-shadow: 0 2px 10px rgba(168, 255, 4, 0.5);
+        z-index: 999;
+        transition: opacity 0.3s, transform 0.3s;
+    }
+    #back-to-top:hover {
+        background-color: #d1ff5b;
+        transform: scale(1.1);
+    }
+
+    /* -------------------------------------- */
+    /* BOTÃO ALTERNAR IDIOMA */
+    /* -------------------------------------- */
+    #language-toggle {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background-color: var(--cor-primaria);
+      color: var(--cor-fundo);
+      border: none;
+      padding: 8px 12px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+    #language-toggle:hover {
+        background-color: #d1ff5b;
+    }
+
+    /* -------------------------------------- */
+    /* MEDIA QUERIES (DESKTOP) */
+    /* -------------------------------------- */
+    @media (min-width: 768px) {
+      /* Ajustes Gerais */
+      header { padding: 60px 20px; }
+      header img { width: 400px; margin-bottom: 20px; }
+      h1 { font-size: 36px; }
+      h2 { font-size: 28px; }
+      section { padding: 60px 20px; }
+      
+      /* NAV EM DESKTOP: Exibe os links lado a lado e esconde o hambúrguer */
+      nav { 
+        position: static; 
+        height: auto;
+        background-color: #222;
+        justify-content: center; 
+        padding: 15px 20px;
+        box-shadow: none;
+      }
+      .hamburger { 
+          display: none; 
+      }
+      .nav-links {
+          position: static; 
+          display: flex !important; 
+          flex-direction: row;
+          height: auto;
+          padding: 0;
+          transform: translateY(0); 
+          background-color: #222;
+          box-shadow: none;
+      }
+      .nav-links a { 
+          margin: 0 20px; 
+          padding: 5px 0;
+          border-bottom: none;
+          font-size: 18px;
+      }
+
+      /* Posicionamento do botão de idioma em desktop */
+      #language-toggle {
+        top: 30px;
+        right: 40px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="home">
+    <img src="images/Full_Logo_Horizontal.png" alt="Logo Rawframe">
+    <h1 data-pt="Rawframe - Arte Crua, Vida Urbana" data-en="Rawframe - Raw Art, Urban Life">Rawframe - Arte Crua, Vida Urbana</h1>
+    <button id="language-toggle" data-pt="English" data-en="Português">English</button>
+  </header>
+
+  <nav>
+    <div class="hamburger" id="hamburger-menu" aria-label="Menu de Navegação">
+      <span class="hamburger-icon bar1"></span>
+      <span class="hamburger-icon bar2"></span>
+      <span class="hamburger-icon bar3"></span>
+    </div>
+
+    <div class="nav-links" id="nav-menu">
+      <a href="#home" data-pt="Home" data-en="Home">Home</a>
+      <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+      <a href="#servicos" data-pt="Serviços" data-en="Services">Serviços</a>
+      <a href="#portfolio" data-pt="Portfólio" data-en="Portfolio">Portfólio</a>
+      <a href="#blog" data-pt="Blog" data-en="Blog">Blog</a>
+      <a href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+    </div>
+  </nav>
+
+  <section id="apresentacao">
+    <h2 data-pt="Bem-vindo à Rawframe" data-en="Welcome to Rawframe">Bem-vindo à Rawframe</h2>
+    <p data-pt='"Bem-vindo à Rawframe, onde a arte encontra a vida urbana. Capturamos momentos não convencionais e a beleza do cotidiano, trazendo uma nova perspectiva para a fotografia artística urbana. A cada click, revelamos a cidade do ponto de vista da arte crua e verdadeira."'
+    data-en='"Welcome to Rawframe, where art meets urban life. We capture unconventional moments and the beauty of the everyday, bringing a new perspective to urban artistic photography. With every click, we reveal the city from the perspective of raw and true art."'>
+    "Bem-vindo à Rawframe, onde a arte encontra a vida urbana. Capturamos momentos não convencionais e a beleza do cotidiano, trazendo uma nova perspectiva para a fotografia artística urbana. A cada click, revelamos a cidade do ponto de vista da arte crua e verdadeira."</p>
+    <div class="cta">
+      <a href="#portfolio" data-pt="Ver Galeria" data-en="View Gallery">Ver Galeria</a>
+      <a href="#contato" data-pt="Solicitar Orçamento" data-en="Request a Quote">Solicitar Orçamento</a>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2 data-pt="Quem Somos" data-en="About Us">Quem Somos</h2>
+    <p data-pt='"A Rawframe é uma empresa apaixonada por capturar o mundo ao nosso redor de maneira autêntica e sem filtros. Nossa missão é trazer à tona o que muitas vezes passa despercebido aos olhos do cotidiano urbano."'
+    data-en='"Rawframe is a company passionate about capturing the world around us in an authentic, unfiltered way. Our mission is to bring to light what often goes unnoticed in the eyes of the urban everyday."'>
+    "A Rawframe é uma empresa apaixonada por capturar o mundo ao nosso redor de maneira autêntica e sem filtros. Nossa missão é trazer à tona o que muitas vezes passa despercebido aos olhos do cotidiano urbano."</p>
+    <p data-pt='"Fundada em 2025, por Gustavo P. Enzo M. Danilo A. Isaque A. nossa visão é transformar a fotografia em uma experiência única para cada cliente, criando imagens que capturam a verdadeira essência da cidade."'
+    data-en='"Founded in 2025, by Gustavo P. Enzo M. Danilo A. Isaque A. our vision is to transform photography into a unique experience for each client, creating images that capture the true essence of the city."'>
+    "Fundada em 2025, por Gustavo P. Enzo M. Danilo A. Isaque A. nossa visão é transformar a fotografia em uma experiência única para cada cliente, criando imagens que capturam a verdadeira essência da cidade."</p>
+  </section>
+
+  <section id="servicos">
+    <h2 data-pt="O que Fazemos" data-en="What We Do">O que Fazemos</h2>
+    <p data-pt='"Na Rawframe, oferecemos uma variedade de serviços personalizados, focados em atender suas necessidades de forma única e criativa."'
+    data-en='"At Rawframe, we offer a variety of personalized services, focused on meeting your needs in a unique and creative way."'>
+    "Na Rawframe, oferecemos uma variedade de serviços personalizados, focados em atender suas necessidades de forma única e criativa."</p>
+    <ul>
+      <li data-pt='<p><strong>Sessões Fotográficas Urbanas:</strong> Fotografias ao ar livre, capturando momentos espontâneos e ambientes dinâmicos.</p>'
+      data-en='<p><strong>Urban Photo Sessions:</strong> Outdoor photography, capturing spontaneous moments and dynamic environments.</p>'>
+        <p><strong>Sessões Fotográficas Urbanas:</strong> Fotografias ao ar livre, capturando momentos espontâneos e ambientes dinâmicos.</p>
+      </li>
+      <li data-pt='<p><strong>Fotografia para Projetos Comerciais:</strong> Imagens impactantes para marketing, publicidade e branding.</p>'
+      data-en='<p><strong>Photography for Commercial Projects:</strong> Impactful images for marketing, advertising, and branding.</p>'>
+        <p><strong>Fotografia para Projetos Comerciais:</strong> Imagens impactantes para marketing, publicidade e branding.</p>
+      </li>
+      <li data-pt='<p><strong>Exposição Fotográfica:</strong> Curadoria e exibição de obras em espaços urbanos e galerias.</p>'
+      data-en='<p><strong>Photography Exhibition:</strong> Curatorship and display of works in urban spaces and galleries.</p>'>
+        <p><strong>Exposição Fotográfica:</strong> Curadoria e exibição de obras em espaços urbanos e galerias.</p>
+      </li>
+      <li data-pt='<p><strong>Customização de Imagens para Decoração:</strong> Arte urbana para decoração de interiores.</p>'
+      data-en='<p><strong>Image Customization for Decor:</strong> Urban art for interior decoration.</p>'>
+        <p><strong>Customização de Imagens para Decoração:</strong> Arte urbana para decoração de interiores.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="portfolio">
+    <h2 data-pt="Nosso Trabalho" data-en="Our Work">Nosso Trabalho</h2>
+    <p data-pt='"Aqui você encontra algumas das nossas melhores obras, capturadas em diferentes cantos da cidade."'
+    data-en='"Here you can find some of our best works, captured in different corners of the city."'>
+    "Aqui você encontra algumas das nossas melhores obras, capturadas em diferentes cantos da cidade."</p>
+    
+    <div class="galeria">
+      <div class="carousel-container">
+        <div class="carousel-slide"><img src="images/1.jpg" alt="Obra 1"></div>
+        <div class="carousel-slide"><img src="images/2.jpg" alt="Obra 2"></div>
+        <div class="carousel-slide"><img src="images\imagem correçao 1.jpg" alt="Obra de Exemplo 3"></div>
+        <div class="carousel-slide"><img src="images\imagem correçao 2.jpg" alt="Obra de Exemplo 4"></div>
+      </div>
+      <button class="carousel-btn prev" aria-label="Anterior">&#10094;</button>
+      <button class="carousel-btn next" aria-label="Próximo">&#10095;</button>
+    </div>
+  </section>
+
+  <section id="blog">
+    <h2 data-pt="Artigos e Reflexões" data-en="Articles and Reflections">Artigos e Reflexões</h2>
+    <p data-pt='"Explore nosso blog e fique por dentro das últimas tendências em fotografia urbana."'
+    data-en='"Explore nosso blog e fique por dentro das últimas tendências em fotografia urbana."'>
+    "Explore nosso blog e fique por dentro das últimas tendências em fotografia urbana."</p>
+    <ul>
+      <li data-pt='<p><strong>Como encontrar beleza no caos urbano</strong></p>' data-en='<p><strong>How to find beauty in urban chaos</strong></p>'>
+        <p><strong>Como encontrar beleza no caos urbano</strong></p>
+      </li>
+      <li data-pt='<p><strong>Entrevista com fotógrafos de rua</strong></p>' data-en='<p><strong>Interview with street photographers</strong></p>'>
+        <p><strong>Entrevista com fotógrafos de rua</strong></p>
+      </li>
+      <li data-pt='<p><strong>Dicas para capturar o momento perfeito</strong></p>' data-en='<p><strong>Tips for capturing the perfect moment</strong></p>'>
+        <p><strong>Dicas para capturar o momento perfeito</strong></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contato">
+  <h2 data-pt="Entre em Contato" data-en="Get in Touch">Entre em Contato</h2>
+  <p data-pt='"Quer saber mais ou agendar uma sessão? Fale conosco."' data-en='"Want to know more or book a session? Contact us."'>
+  "Quer saber mais ou agendar uma sessão? Fale conosco."</p>
+
+  <form action="https://formspree.io/f/mjkawlnd" method="POST">
+    <label>
+      <span data-pt="Seu Email:" data-en="Your Email:">Seu Email:</span>
+      <input type="email" name="email" required placeholder="seu@email.com">
+    </label>
+    <label>
+      <span data-pt="Sua Mensagem:" data-en="Your Message:">Sua Mensagem:</span>
+      <textarea name="message" required placeholder="Escreva sua mensagem aqui"></textarea>
+    </label>
+    <button type="submit" data-pt="Enviar Mensagem" data-en="Send Message">Enviar Mensagem</button>
+  </form>
+
+  <p><strong data-pt="Telefone:" data-en="Phone:">Telefone:</strong> (11) 91203-2071</p>
+  <p><strong data-pt="E-mail:" data-en="Email:">E-mail:</strong> pzinho050@gmail.com</p>
+  <p><strong data-pt="Redes Sociais:" data-en="Social Media:">Redes Sociais:</strong> <a href="https://www.instagram.com/ft_urbana_etec/">@ft_urbana_etec</a></p>
+</section>
+
+  <footer>
+    <p>
+      <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a> |
+      <a href="#servicos" data-pt="Serviços" data-en="Services">Serviços</a> |
+      <a href="#portfolio" data-pt="Portfólio" data-en="Portfolio">Portfólio</a> |
+      <a href="#blog" data-pt="Blog" data-en="Blog">Blog</a> |
+      <a href="#contato" data-pt="Contato" data-en="Contact">Contato</a>
+    </p>
+    <p data-pt="Rawframe © 2025 | " data-en="Rawframe © 2025 | " class="footer-copy">
+      Rawframe © 2025 | 
+      <a href="https://www.termsfeed.com/live/62c4f13c-1ab3-48ad-be4e-32692e4d1e9a" data-pt="Política de Privacidade" data-en="Privacy Policy">Política de Privacidade</a> | 
+      <a href="https://drive.google.com/file/d/1lXQwxmwpRZC5t-FRNBdtUgkAVpCW6PQx/view?usp=sharing" data-pt="Termos de Uso" data-en="Terms of Use">Termos de Uso</a>
+    </p>
+  </footer>
+
+  <button id="back-to-top" aria-label="Voltar ao topo">&#9650;</button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      /* -------------------------------------- */
+      /* LÓGICA DO MENU HAMBÚRGUER */
+      /* -------------------------------------- */
+      const hamburger = document.getElementById('hamburger-menu');
+      const navMenu = document.getElementById('nav-menu');
+      const navLinks = navMenu.querySelectorAll('a');
+
+      hamburger.addEventListener('click', () => {
+          hamburger.classList.toggle('active');
+          navMenu.classList.toggle('active');
+          // Impede o scroll do body quando o menu está aberto em mobile
+          document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : 'auto';
+      });
+
+      // Fecha o menu ao clicar em um link (útil em mobile)
+      navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+              if (navMenu.classList.contains('active')) {
+                  hamburger.classList.remove('active');
+                  navMenu.classList.remove('active');
+                  document.body.style.overflow = 'auto'; // Restaura o scroll
+              }
+          });
+      });
+
+
+      /* -------------------------------------- */
+      /* LÓGICA DO CARROSSEL DE IMAGENS */
+      /* -------------------------------------- */
+      const carouselContainer = document.querySelector('.carousel-container');
+      const slides = document.querySelectorAll('.carousel-slide');
+      const prevBtn = document.querySelector('.prev');
+      const nextBtn = document.querySelector('.next');
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+
+      const updateCarousel = () => {
+        const offset = -currentIndex * 100;
+        carouselContainer.style.transform = `translateX(${offset}%)`;
+      };
+
+      nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+      });
+
+      prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+      });
+
+      // Carrossel automático (a cada 5 segundos)
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+      }, 5000); 
+
+      /* -------------------------------------- */
+      /* LÓGICA DO BOTÃO VOLTAR AO TOPO */
+      /* -------------------------------------- */
+      const backToTopBtn = document.getElementById('back-to-top');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) { 
+          backToTopBtn.style.display = 'block';
+        } else {
+          backToTopBtn.style.display = 'none';
+        }
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      /* -------------------------------------- */
+      /* LÓGICA DE ALTERNÂNCIA DE IDIOMA */
+      /* -------------------------------------- */
+      const langToggleBtn = document.getElementById('language-toggle');
+      let currentLang = 'pt'; 
+
+      const toggleLanguage = () => {
+        currentLang = (currentLang === 'pt') ? 'en' : 'pt';
+        const newLangAttr = currentLang === 'pt' ? 'pt-BR' : 'en';
+        
+        document.documentElement.lang = newLangAttr;
+
+        // Inverte o texto do botão de idioma
+        langToggleBtn.textContent = langToggleBtn.getAttribute(`data-${currentLang === 'pt' ? 'en' : 'pt'}`);
+
+        // Traduz todo o conteúdo com atributos data-pt/data-en
+        document.querySelectorAll('[data-pt], [data-en]').forEach(element => {
+          const newText = element.getAttribute(`data-${currentLang}`);
+          
+          if (newText) {
+            // Usa innerHTML para tags li que contêm outras tags (como <strong>)
+            if (element.tagName === 'LI') {
+                element.innerHTML = newText;
+            } else {
+                element.innerHTML = newText;
+            }
+          }
+        });
+        
+        // Tradução manual dos placeholders do formulário
+        if(currentLang === 'en') {
+            document.querySelector('input[name="email"]').setAttribute('placeholder', 'your@email.com');
+            document.querySelector('textarea[name="message"]').setAttribute('placeholder', 'Write your message here');
+        } else {
+            document.querySelector('input[name="email"]').setAttribute('placeholder', 'seu@email.com');
+            document.querySelector('textarea[name="message"]').setAttribute('placeholder', 'Escreva sua mensagem aqui');
+        }
+      };
+
+      langToggleBtn.addEventListener('click', toggleLanguage);
+
+    });
+  </script>
+
+</body>
+</html>
